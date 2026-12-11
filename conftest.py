@@ -23,3 +23,10 @@ def booking_id(booking_data):
     response = requests.post(f"{BASE_URL}/booking", json=booking_data, headers=HEADERS)
     body = response.json()
     return body["bookingid"]
+
+@pytest.fixture
+def auth_headers(token):
+    return {
+        "Accept": "application/json",
+        "Cookie": f"token={token}"
+    }
