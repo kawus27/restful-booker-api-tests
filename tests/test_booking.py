@@ -1,4 +1,5 @@
 import requests
+import pytest
 from config import BASE_URL, HEADERS
 
 def test_create_booking(booking_data):
@@ -34,3 +35,20 @@ def test_delete_booking_without_token(booking_id):
     assert response.status_code == 403
     get_response = requests.get(f"{BASE_URL}/booking/{booking_id}", headers=HEADERS)
     assert get_response.status_code == 200
+
+@pytest.mark.parametrize("missing_field", [
+    pytest.param("firstname", id="no_firstname",
+                 marks=pytest.mark.xfail(reason="API returns 500 instead of 400 for missing field")),
+    pytest.param("lastname", id="no_lastname",
+                 marks=pytest.mark.xfail(reason="API returns 500 instead of 400 for missing field")),
+    pytest.param("totalprice", id="no_totalprice",
+                 marks=pytest.mark.xfail(reason="API returns 500 instead of 400 for missing field")),
+    pytest.param("depositpaid", id="no depositpaid",
+                 marks=pytest.mark.xfail(reason="API returns 500 instead of 400 for missing field")),
+    pytest.param("bookingdates", id="no_bookingdates",
+                 marks=pytest.mark.xfail(reason="API returns 500 instead of 400 for missing field"))
+])
+def test_create_booking_missing_field(booking_data, missing_field):
+    del booking_data[missing_field]
+    response = requests.post(f"{BASE_URL}/booking", json=booking_data, headers=HEADERS)
+    assert response.status_code == 400
