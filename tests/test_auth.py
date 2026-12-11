@@ -1,11 +1,9 @@
 import requests
 import pytest
-
-BASE_URL = "https://restful-booker.herokuapp.com"
+from config import BASE_URL, ADMIN_CREDENTIALS
 
 def test_token_creation():
-    credentials = {"username": "admin", "password": "password123"}
-    response = requests.post(f"{BASE_URL}/auth", json=credentials)
+    response = requests.post(f"{BASE_URL}/auth", json=ADMIN_CREDENTIALS)
     assert response.status_code == 200
     body = response.json()
     assert "token" in body
