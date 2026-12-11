@@ -43,7 +43,7 @@ def test_delete_booking_without_token(booking_id):
                  marks=pytest.mark.xfail(reason="API returns 500 instead of 400 for missing field")),
     pytest.param("totalprice", id="no_totalprice",
                  marks=pytest.mark.xfail(reason="API returns 500 instead of 400 for missing field")),
-    pytest.param("depositpaid", id="no depositpaid",
+    pytest.param("depositpaid", id="no_depositpaid",
                  marks=pytest.mark.xfail(reason="API returns 500 instead of 400 for missing field")),
     pytest.param("bookingdates", id="no_bookingdates",
                  marks=pytest.mark.xfail(reason="API returns 500 instead of 400 for missing field"))
