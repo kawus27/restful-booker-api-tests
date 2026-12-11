@@ -1,9 +1,7 @@
 import requests
-import pytest
-from config import BASE_URL, ADMIN_CREDENTIALS, HEADERS
+from config import BASE_URL, HEADERS
 
 def test_create_booking(booking_data):
-
     response = requests.post(f"{BASE_URL}/booking", json=booking_data, headers=HEADERS)
     assert response.status_code == 200
     body = response.json()
@@ -13,9 +11,19 @@ def test_create_booking(booking_data):
     assert body["booking"]["totalprice"] == booking_data["totalprice"]
 
 def test_get_booking(booking_id, booking_data):
-    
-    create_response = requests.post(f"{BASE_URL}/booking", json=booking_data, headers=HEADERS)
     get_response = requests.get(f"{BASE_URL}/booking/{booking_id}", headers=HEADERS)
     assert get_response.status_code == 200
     get_body = get_response.json()
     assert get_body["lastname"] == booking_data["lastname"]
+
+def test_update_booking(token, booking_id, booking_data):
+    booking_data["firstname"] = "Adam"
+    auth_headers = {
+        "Accept": "application/json",
+        "Cookie": f"token={token}"
+    }
+
+    response = requests.put(f"{BASE_URL}/booking/{booking_id}", json=booking_data, headers=auth_headers)
+    assert response.status_code == 200
+    body = response.json()
+    assert body["firstname"] == "Adam"
