@@ -19,10 +19,12 @@ def booking_data():
     }
 
 @pytest.fixture
-def booking_id(booking_data):
+def booking_id(booking_data, auth_headers):
     response = requests.post(f"{BASE_URL}/booking", json=booking_data, headers=HEADERS)
-    body = response.json()
-    return body["bookingid"]
+    new_id = response.json()["bookingid"]
+    
+    yield new_id
+    requests.delete(f"{BASE_URL}/booking/{new_id}", headers=auth_headers)
 
 @pytest.fixture
 def auth_headers(token):
